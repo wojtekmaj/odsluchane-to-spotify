@@ -1,11 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { load } from 'cheerio';
+import { parse } from 'parse5';
 
 import { fetchWithRetry } from '../common/fetch.ts';
 import { cleanupSpaces, decodeHtmlEntities } from '../common/string.ts';
 
+import type { DefaultTreeAdapterTypes } from 'parse5';
 import type {
   ScrapedSong,
   SplitSongLabelResult,
@@ -16,6 +17,42 @@ import type {
 const CACHE_DIR = path.join(process.cwd(), '.cache');
 
 const STATIONS_CACHE_PATH = path.join(CACHE_DIR, 'stations.json');
+
+function* descendants(
+  parent: DefaultTreeAdapterTypes.ParentNode,
+): Generator<DefaultTreeAdapterTypes.ChildNode> {
+  const stack = parent.childNodes.toReversed();
+  let node = stack.pop();
+
+  while (node) {
+    yield node;
+
+    if ('childNodes' in node) {
+      stack.push(...node.childNodes.toReversed());
+    }
+
+    node = stack.pop();
+  }
+}
+
+function findElements(parent: DefaultTreeAdapterTypes.ParentNode, tagName: string) {
+  return Array.from(descendants(parent)).filter(
+    (node): node is DefaultTreeAdapterTypes.Element =>
+      'tagName' in node && node.tagName === tagName,
+  );
+}
+
+function getText(element: DefaultTreeAdapterTypes.Element): string {
+  let text = '';
+
+  for (const node of descendants(element)) {
+    if ('value' in node) {
+      text += node.value;
+    }
+  }
+
+  return text;
+}
 
 export async function fetchStationsFromOdsluchane(): Promise<StationOption[]> {
   const cachedStations = await readStationsCache();
@@ -41,8 +78,8 @@ async function fetchStationsFromOdsluchaneSource(): Promise<StationOption[]> {
   }
 
   const html = await response.text();
-  const $ = load(html);
-  const stationsRaw = $('selektor').first().attr(':stations-default');
+  const [selector] = findElements(parse(html), 'selektor');
+  const stationsRaw = selector?.attrs.find(({ name }) => name === ':stations-default')?.value;
 
   if (!stationsRaw) {
     throw new Error('Failed to parse station list from odsluchane.eu page.');
@@ -155,25 +192,32 @@ export async function scrapeSongsFromSource(sourceUrl: string): Promise<ScrapedS
   }
 
   const html = await response.text();
-  const $ = load(html);
-  const rows = $('table tbody tr').toArray();
+  const rows = findElements(parse(html), 'tr').filter(
+    (row) =>
+      row.parentNode?.nodeName === 'tbody' && row.parentNode.parentNode?.nodeName === 'table',
+  );
   const songs: ScrapedSong[] = [];
 
   for (const row of rows) {
-    const cells = $(row).find('td');
-    if (cells.length < 2) {
+    const [timeCell, titleCell] = findElements(row, 'td');
+
+    if (!timeCell || !titleCell) {
       continue;
     }
 
-    const titleCell = $(cells[1]);
-    const titleLink = titleCell.find('a.title-link').first();
-    const rawLabel = cleanupSpaces(titleLink.text() || titleCell.text());
+    const titleLink = findElements(titleCell, 'a').find(({ attrs }) =>
+      attrs.some(
+        ({ name, value }) => name === 'class' && value.split(/\s+/).includes('title-link'),
+      ),
+    );
+    const linkText = titleLink && getText(titleLink);
+    const rawLabel = cleanupSpaces(linkText || getText(titleCell));
 
     if (!rawLabel) {
       continue;
     }
 
-    const playedAt = cleanupSpaces($(cells[0]).text());
+    const playedAt = cleanupSpaces(getText(timeCell));
 
     if (!playedAt || playedAt.length > 5 || !playedAt.includes(':')) {
       continue;

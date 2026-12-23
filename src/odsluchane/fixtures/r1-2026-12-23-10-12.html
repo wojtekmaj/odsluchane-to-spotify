@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Radio ZET — co było grane? :: Playlista :: Ramówka :: odSluchane.eu - znajdź swój ulubiony
+      utwór!
+    </title>
+    <link rel="shortcut icon" type="image/vnd.microsoft.icon" href="/favicon.ico">
+    <meta
+      name="description"
+      content="Znajdź tytuł piosenki granej w radiu o danej godzinie. Dowiedz się co jest grane i co było grane w radiu."
+    >
+    <meta
+      name="keywords"
+      content="ramowka, spis, radiowy, radio, historia, sluchanej, cowradiu, odsluchanej, muzyki, utworow, odsluchana, wradiu, posluchanej, muzyka, aktualnie, piosenki, radiu, tytul, sluchane, grane, utwory"
+    >
+
+    <meta property="og:title" content="odSluchane">
+    <meta
+      property="og:description"
+      content="Utwór usłyszany w radiu cały czas chodzi Ci po głowie? Wprowadź datę i godzinę, a powiemy Ci co było grane!"
+    >
+    <meta property="og:url" content="https://www.odsluchane.eu">
+    <meta property="og:image" content="https://www.odsluchane.eu/images/odsluchane-og-image.png">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+
+    <link href="/css/app.css?id=7d6d3a2146c940fd3da4237200afdcbe" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <nav
+        class="navbar is-transparent t-bg-transparent t-border-b t-border-blue-light gradient-background"
+        style="z-index: 1000"
+      >
+        <div class="container">
+          <div class="navbar-brand">
+            <a class="navbar-item" href="/">
+              <img
+                src="/images/odsluchane-logo.png"
+                alt="odSluchane: Sprawdź co było grane w radiu"
+                width="180"
+                height="28"
+              >
+            </a>
+            <div
+              @click="isMobileMenuOpened = !isMobileMenuOpened"
+              class="navbar-burger burger t-text-white"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="navbar-menu" :class="{'is-active gradient-background': isMobileMenuOpened}">
+            <div class="navbar-end">
+              <a
+                href="https://www.odsluchane.eu"
+                class="navbar-item is-tab t-text-white is-active
+                               "
+              >
+                Wyszukiwarka
+              </a>
+
+              <a href="https://www.odsluchane.eu/top.php" class="navbar-item is-tab t-text-white ">
+                Top lista
+              </a>
+
+              <a
+                href="https://www.odsluchane.eu/nowosci.php"
+                class="navbar-item is-tab t-text-white "
+              >
+                Nowości
+              </a>
+
+              <a href="https://www.odsluchane.eu/szukane" class="navbar-item is-tab t-text-white ">
+                🔥 Najczęściej szukane <sup style="font-size: 60%">BETA</sup>
+              </a>
+
+              <div class="navbar-item has-dropdown is-hoverable">
+                <span class="navbar-link t-text-grey lg:t-text-white"> Dla artystów </span>
+                <div class="navbar-dropdown is-boxed">
+                  <a
+                    class="navbar-item t-text-white lg:t-text-black"
+                    href="https://www.odsluchane.eu/wyszukaj.php"
+                  >
+                    Popularność utworu
+                  </a>
+                </div>
+              </div>
+
+              <a href="https://www.odsluchane.eu/kontakt" class="navbar-item is-tab t-text-white ">
+                Kontakt
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <section class="hero is-info is-fullheight gradient-background">
+        <div class="hero-body">
+          <div class="container">
+            <div class="columns is-centered">
+              <div class="column is-4 s-bot-pad">
+                <selektor
+                  :stations-default='[{"groupName":"Og\u00f3lnopolskie","stations":[{"id":5,"name":"Antyradio"},{"id":424,"name":"Bezpieczna Podr\u00f3\u017c"},{"id":40,"name":"Chillizet"},{"id":49,"name":"Czw\u00f3rka"},{"id":47,"name":"Dw\u00f3jka"},{"id":3,"name":"Eska"},{"id":10,"name":"Eska Rock"},{"id":31,"name":"Eska2"},{"id":46,"name":"Jedynka"},{"id":539,"name":"KISS FM"},{"id":51,"name":"Meloradio"},{"id":65,"name":"MUZO FM"},{"id":8,"name":"Plus"},{"id":417,"name":"Polskie Radio Kierowc\u00f3w"},{"id":6,"name":"RMF Classic"},{"id":2,"name":"RMF FM"},{"id":4,"name":"RMF MAXX"},{"id":48,"name":"Tr\u00f3jka"},{"id":30,"name":"VOX FM"},{"id":1,"name":"ZET"},{"id":9,"name":"Z\u0142ote Przeboje"}]},{"groupName":"Lokalne","stations":[{"id":32,"name":"90"},{"id":543,"name":"92,9 Lublin"},{"id":61,"name":"Afera"},{"id":104,"name":"Akadera"},{"id":409,"name":"Alex"},{"id":448,"name":"Bartoszyce"},{"id":78,"name":"Bia\u0142ystok"},{"id":44,"name":"Bielsko"},{"id":534,"name":"Bydgoszcz FM"},{"id":29,"name":"Centrum (Kalisz)"},{"id":410,"name":"Centrum (Lublin)"},{"id":540,"name":"DEWURADIO"},{"id":386,"name":"Disco Radio"},{"id":382,"name":"Doxa"},{"id":24,"name":"Elka"},{"id":76,"name":"eM Kielce"},{"id":16,"name":"Express"},{"id":19,"name":"FAMA (Kielce)"},{"id":86,"name":"FAMA (Wo\u0142omin)"},{"id":91,"name":"FAMA (\u017byrard\u00f3w)"},{"id":420,"name":"FAMKA"},{"id":399,"name":"Gorz\u00f3w"},{"id":20,"name":"GRA Toru\u0144"},{"id":435,"name":"Imperium"},{"id":440,"name":"Impuls"},{"id":57,"name":"Index"},{"id":428,"name":"Jard"},{"id":58,"name":"Jura"},{"id":67,"name":"Kampus"},{"id":26,"name":"Kasz\u00ebb\u00eb"},{"id":447,"name":"Katolickie Radio Zamo\u015b\u0107"},{"id":89,"name":"Katowice"},{"id":100,"name":"Kielce"},{"id":25,"name":"Kolor"},{"id":446,"name":"Konin FM"},{"id":64,"name":"Krak\u00f3w"},{"id":452,"name":"Krak\u00f3w Kultura"},{"id":52,"name":"KRDP"},{"id":41,"name":"Leliwa"},{"id":531,"name":"LPU FM"},{"id":101,"name":"Lublin"},{"id":55,"name":"LUZ"},{"id":62,"name":"\u0141\u00f3d\u017a"},{"id":439,"name":"Malbork"},{"id":15,"name":"MC Radio"},{"id":387,"name":"Mega Radio"},{"id":23,"name":"Muzyczne Radio"},{"id":414,"name":"Nasze nostalgicznie"},{"id":96,"name":"Nasze Radio"},{"id":521,"name":"Niepokalan\u00f3w"},{"id":429,"name":"NOTE.radio"},{"id":388,"name":"Nuta"},{"id":81,"name":"OFF Radio Krak\u00f3w"},{"id":530,"name":"Oko"},{"id":63,"name":"Olsztyn"},{"id":425,"name":"Opat\u00f3w"},{"id":97,"name":"Opole"},{"id":418,"name":"Opole 2 Kultura"},{"id":444,"name":"Ostrowiec"},{"id":95,"name":"Parada"},{"id":85,"name":"Piekary"},{"id":68,"name":"PiK"},{"id":422,"name":"Plus Legnica"},{"id":98,"name":"P\u0142ock FM"},{"id":433,"name":"Podlasie"},{"id":17,"name":"Pogoda"},{"id":12,"name":"Polskie Radio Londyn"},{"id":27,"name":"Pozna\u0144"},{"id":22,"name":"Radio eM"},{"id":45,"name":"RAM"},{"id":191,"name":"RMF24 Wroc\u0142aw"},{"id":384,"name":"Rodzina"},{"id":21,"name":"RSC"},{"id":407,"name":"Rzesz\u00f3w"},{"id":415,"name":"Sami Swoi Radio"},{"id":69,"name":"Silesia"},{"id":93,"name":"Sochaczew"},{"id":454,"name":"Starogard"},{"id":75,"name":"STREFA FM"},{"id":431,"name":"Sudety 24"},{"id":408,"name":"Super FM"},{"id":54,"name":"Szczecin"},{"id":56,"name":"Szczecin Extra"},{"id":66,"name":"\u015awinouj\u015bcie"},{"id":432,"name":"UWM FM"},{"id":35,"name":"Vanessa"},{"id":102,"name":"Via"},{"id":533,"name":"Warszawa"},{"id":50,"name":"Weekend FM"},{"id":395,"name":"Wielkopolska"},{"id":60,"name":"Wroc\u0142aw"},{"id":84,"name":"Wroc\u0142aw Kultura"},{"id":398,"name":"Zach\u00f3d"},{"id":397,"name":"Zielona G\u00f3ra"},{"id":434,"name":"\u017bu\u0142awy"}]},{"groupName":"Telewizyjne stacje muzyczne","stations":[]},{"groupName":"Internetowe","stations":[{"id":117,"name":"30 lat RMF FM"},{"id":396,"name":"Baobab"},{"id":430,"name":"BEST"},{"id":542,"name":"bounce"},{"id":445,"name":"Danielka"},{"id":393,"name":"DiscoParty"},{"id":437,"name":"InterStacja Club"},{"id":423,"name":"InterStacja Disco Polo"},{"id":436,"name":"InterStacja Kana\u0142 G\u0142\u00f3wny"},{"id":438,"name":"InterStacja Oldies"},{"id":219,"name":"Open FM 100% Hits"},{"id":229,"name":"Open FM 1001 Hits"},{"id":230,"name":"Open FM 10s Hits"},{"id":232,"name":"Open FM 500 Alternative Hits"},{"id":233,"name":"Open FM 500 Electronic Hits"},{"id":234,"name":"Open FM 500 Heavy Hits"},{"id":235,"name":"Open FM 500 Hip-Hop Hits"},{"id":236,"name":"Open FM 500 Party Hits"},{"id":238,"name":"Open FM 500 Reggae Hits"},{"id":237,"name":"Open FM 500 R&#039;n&#039;B Hits"},{"id":472,"name":"Open FM 80s &amp; 90s"},{"id":473,"name":"Open FM 80s Chill"},{"id":240,"name":"Open FM 80s Hits"},{"id":474,"name":"Open FM 90s Chill"},{"id":241,"name":"Open FM 90s Hits"},{"id":476,"name":"Open FM 90s Rock"},{"id":242,"name":"Open FM Alt Cafe"},{"id":243,"name":"Open FM Alt Classic"},{"id":246,"name":"Open FM Alt PL"},{"id":247,"name":"Open FM American Rock"},{"id":478,"name":"Open FM Bajki"},{"id":248,"name":"Open FM Ballady Wszech Czas\u00f3w"},{"id":249,"name":"Open FM Beats &amp; Bass"},{"id":251,"name":"Open FM Biesiada"},{"id":252,"name":"Open FM Biesiada \u015al\u0105ska"},{"id":479,"name":"Open FM Chill &amp; Lofi Beats"},{"id":480,"name":"Open FM Chill Na Ca\u0142y Dzie\u0144"},{"id":254,"name":"Open FM Chillout"},{"id":255,"name":"Open FM Ci\u0119\u017ckie Brzmienia"},{"id":256,"name":"Open FM Classic Hits"},{"id":257,"name":"Open FM Classic Metal"},{"id":258,"name":"Open FM Classic Party"},{"id":259,"name":"Open FM Classic Rock"},{"id":260,"name":"Open FM Crema Cafe"},{"id":261,"name":"Open FM Dance"},{"id":263,"name":"Open FM Disco Polo"},{"id":264,"name":"Open FM Disco Polo Classic"},{"id":265,"name":"Open FM Disco Polo Nowo\u015bci 2026"},{"id":268,"name":"Open FM Dobranoc"},{"id":269,"name":"Open FM Dobry Wiecz\u00f3r"},{"id":270,"name":"Open FM Drum&#039;n&#039;Bass"},{"id":272,"name":"Open FM Dzie\u0144 Dobry!"},{"id":532,"name":"Open FM Fajne Radio"},{"id":276,"name":"Open FM Giganci Rocka"},{"id":280,"name":"Open FM Happy"},{"id":281,"name":"Open FM Hip-Hop Freszzz"},{"id":282,"name":"Open FM Hip-Hop Klasyk"},{"id":481,"name":"Open FM Hip-Hop Motywacyjny"},{"id":283,"name":"Open FM Hip-Hop PL"},{"id":285,"name":"Open FM Hip-Hop Ulica"},{"id":482,"name":"Open FM Hity Disco Polo"},{"id":483,"name":"Open FM Hity lat 2000."},{"id":484,"name":"Open FM Hity lat 70 80 90"},{"id":485,"name":"Open FM Hity Na Ca\u0142y Dzie\u0144"},{"id":541,"name":"Open FM Hity Na Topie"},{"id":290,"name":"Open FM Impreza"},{"id":291,"name":"Open FM Impreza PL"},{"id":487,"name":"Open FM Impreza XL"},{"id":292,"name":"Open FM Italo Disco"},{"id":488,"name":"Open FM Kocyk"},{"id":299,"name":"Open FM Ko\u0142ysanki"},{"id":298,"name":"Open FM Koncentracja"},{"id":300,"name":"Open FM Kraina \u0141agodno\u015bci"},{"id":301,"name":"Open FM Ladies Cafe"},{"id":302,"name":"Open FM Ladies Party"},{"id":303,"name":"Open FM Latino Hits"},{"id":489,"name":"Open FM Legendy Bluesa"},{"id":304,"name":"Open FM Love"},{"id":490,"name":"Open FM Mistrzowie Gitary"},{"id":309,"name":"Open FM Muzyka Do Snu"},{"id":306,"name":"Open FM Muzyka Filmowa"},{"id":491,"name":"Open FM Na Pe\u0142nej!"},{"id":310,"name":"Open FM Najwi\u0119ksze Przeboje XX w."},{"id":275,"name":"Open FM Nowo\u015bci"},{"id":494,"name":"Open FM Pe\u0142ny Odlot"},{"id":495,"name":"Open FM Piano Chill"},{"id":313,"name":"Open FM Piosenki dla dzieci"},{"id":315,"name":"Open FM Po Polsku"},{"id":316,"name":"Open FM Po Polsku 60s &amp; 70s"},{"id":317,"name":"Open FM Po Polsku 80s"},{"id":496,"name":"Open FM Po Polsku 80s &amp; 90s"},{"id":318,"name":"Open FM Po Polsku 90s"},{"id":319,"name":"Open FM Polo &amp; Dance"},{"id":320,"name":"Open FM Polska Rocks!"},{"id":321,"name":"Open FM Polski Rock"},{"id":322,"name":"Open FM Polski Rock Classic"},{"id":323,"name":"Open FM Polskie Ballady"},{"id":497,"name":"Open FM Polskie Na Ca\u0142y Dzie\u0144"},{"id":324,"name":"Open FM Polskie Reggae"},{"id":498,"name":"Open FM Pop Na Ca\u0142y Dzie\u0144"},{"id":325,"name":"Open FM Pozytywki"},{"id":326,"name":"Open FM Praca"},{"id":499,"name":"Open FM Praca 80s &amp; 90s"},{"id":500,"name":"Open FM Praca Chill"},{"id":327,"name":"Open FM Praca Rock"},{"id":502,"name":"Open FM Przeboje Na Ca\u0142y Dzie\u0144"},{"id":328,"name":"Open FM Punk Rock"},{"id":503,"name":"Open FM Radiowe Hity"},{"id":330,"name":"Open FM Relaks"},{"id":504,"name":"Open FM Relaks Przy Klasyce"},{"id":331,"name":"Open FM Retro Cafe"},{"id":332,"name":"Open FM Rock Ballady"},{"id":505,"name":"Open FM Rock Na Ca\u0142y Dzie\u0144"},{"id":334,"name":"Open FM Rocks!"},{"id":506,"name":"Open FM S\u0142o\u0144ce!"},{"id":338,"name":"Open FM Smooth Jazz"},{"id":507,"name":"Open FM Smutno..."},{"id":508,"name":"Open FM Soul &amp; R&#039;n&#039;B Cafe"},{"id":509,"name":"Open FM Spokojne Hity"},{"id":510,"name":"Open FM Spokojne Po Polsku"},{"id":347,"name":"Open FM Szanty"},{"id":511,"name":"Open FM \u015awie\u017ce D\u017awi\u0119ki"},{"id":512,"name":"Open FM Tego Si\u0119 S\u0142ucha"},{"id":513,"name":"Open FM The Best Of Prog Rock"},{"id":514,"name":"Open FM To Jest Hip-Hop"},{"id":515,"name":"Open FM Top 2026 Hits"},{"id":365,"name":"Open FM Top Wszech Czasow - Rock PL"},{"id":362,"name":"Open FM Top Wszech Czas\u00f3w - Hip-Hop PL"},{"id":363,"name":"Open FM Top Wszech Czas\u00f3w - Polska"},{"id":364,"name":"Open FM Top Wszech Czas\u00f3w - Rock"},{"id":366,"name":"Open FM Top Wszech Czas\u00f3w - \u015awiat"},{"id":367,"name":"Open FM Trance"},{"id":368,"name":"Open FM Trap PL"},{"id":370,"name":"Open FM Trening"},{"id":371,"name":"Open FM Tylko Polskie Przeboje"},{"id":516,"name":"Open FM Vixa"},{"id":373,"name":"Open FM W Domu"},{"id":375,"name":"Open FM We Dwoje"},{"id":376,"name":"Open FM Weekend Chill"},{"id":377,"name":"Open FM Weekend Hits"},{"id":378,"name":"Open FM Wesele"},{"id":390,"name":"Radio 357"},{"id":105,"name":"Radio Nowy \u015awiat"},{"id":443,"name":"Radio1.7"},{"id":127,"name":"RMF 10s"},{"id":114,"name":"RMF 2 Pop"},{"id":126,"name":"RMF 2000"},{"id":455,"name":"RMF 20s"},{"id":115,"name":"RMF 3 Pop-Rock"},{"id":116,"name":"RMF 4 Dance &amp; RNB"},{"id":107,"name":"RMF 5 \u0141agodne Przeboje"},{"id":118,"name":"RMF 50s"},{"id":119,"name":"RMF 60s"},{"id":120,"name":"RMF 70s"},{"id":122,"name":"RMF 80s"},{"id":123,"name":"RMF 80s disco"},{"id":124,"name":"RMF 90s"},{"id":125,"name":"RMF 90s dance"},{"id":128,"name":"RMF Alternatywa"},{"id":160,"name":"RMF Ballady"},{"id":131,"name":"RMF Blues"},{"id":460,"name":"RMF Cafe"},{"id":134,"name":"RMF Chillout"},{"id":136,"name":"RMF Classic Chopin"},{"id":108,"name":"RMF Classic rock"},{"id":137,"name":"RMF Club"},{"id":462,"name":"RMF Crush"},{"id":11,"name":"RMF Dance"},{"id":109,"name":"RMF Disco polo"},{"id":129,"name":"RMF dla dzieci"},{"id":463,"name":"RMF Euro Hits: Basel 2025"},{"id":141,"name":"RMF Fitness"},{"id":142,"name":"RMF Fitness rock"},{"id":525,"name":"RMF FRESH Dance"},{"id":527,"name":"RMF FRESH Hip Hop"},{"id":526,"name":"RMF FRESH Polski Hip Hop"},{"id":528,"name":"RMF FRESH Polskie"},{"id":524,"name":"RMF FRESH Pop"},{"id":145,"name":"RMF GameMusic"},{"id":146,"name":"RMF Gold"},{"id":149,"name":"RMF Hard &amp; heavy"},{"id":150,"name":"RMF Hip hop"},{"id":151,"name":"RMF Hot new"},{"id":461,"name":"RMF Jesienny Vibe"},{"id":165,"name":"RMF Klasyka Polskiego Hip Hopu"},{"id":184,"name":"RMF Kol\u0119dy"},{"id":470,"name":"RMF Ladies"},{"id":157,"name":"RMF Latino"},{"id":468,"name":"RMF Leniwa Niedziela"},{"id":154,"name":"RMF LOVE"},{"id":153,"name":"RMF MAXX Hop b\u0119c"},{"id":90,"name":"RMF Muzyka filmowa"},{"id":156,"name":"RMF Muzyka klasyczna"},{"id":158,"name":"RMF Najwi\u0119ksze polskie przeboje"},{"id":159,"name":"RMF Niezapomniane melodie"},{"id":182,"name":"RMF Party"},{"id":161,"name":"RMF Piosenka filmowa"},{"id":162,"name":"RMF Piosenka literacka"},{"id":163,"name":"RMF Pobudka"},{"id":467,"name":"RMF Polska Alternatywa"},{"id":164,"name":"RMF Polska prywatka"},{"id":458,"name":"RMF Polski Hip Hop"},{"id":166,"name":"RMF Polski rock"},{"id":113,"name":"RMF Polskie przeboje"},{"id":167,"name":"RMF Poplista"},{"id":168,"name":"RMF PRL"},{"id":169,"name":"RMF Przeb\u00f3j roku"},{"id":173,"name":"RMF Relaks"},{"id":174,"name":"RMF Rock"},{"id":175,"name":"RMF Rock progresywny"},{"id":464,"name":"RMF Romantic"},{"id":110,"name":"RMF S\u0142oneczne przeboje"},{"id":177,"name":"RMF Smooth jazz"},{"id":179,"name":"RMF Styl"},{"id":180,"name":"RMF Szanty"},{"id":183,"name":"RMF \u015awi\u0119ta"},{"id":210,"name":"RMF Top 30 \u015bwi\u0119ta"},{"id":465,"name":"RMF True Crime"},{"id":466,"name":"RMF Vibe"},{"id":456,"name":"RMF Viral"},{"id":469,"name":"RMF w Kuchni"},{"id":106,"name":"RMF w pracy"},{"id":112,"name":"RMF wakacyjne TOP 100"},{"id":394,"name":"RMF24.pl"},{"id":392,"name":"Rockserwis FM"},{"id":176,"name":"Sizeer FM"},{"id":412,"name":"SmoothJazz.com.pl Radio"},{"id":535,"name":"SOK"},{"id":449,"name":"\u015al\u0105sk"},{"id":450,"name":"\u015al\u0105skie Radio"},{"id":427,"name":"Vibe FM"},{"id":451,"name":"Weso\u0142e \u015alonzoki"},{"id":416,"name":"Yanosik"},{"id":523,"name":"Yanosik &#039;80s"},{"id":536,"name":"Yanosik &#039;90s"},{"id":537,"name":"Yanosik Classic"},{"id":538,"name":"Yanosik Disco Polo"},{"id":518,"name":"Yanosik EDM"},{"id":519,"name":"Yanosik Love"},{"id":522,"name":"Yanosik Road"},{"id":419,"name":"Yanosik Rock"},{"id":529,"name":"Yanosik X-MAS"}]},{"groupName":"Wygaszone","stations":[{"id":79,"name":"4FUN DANCE"},{"id":80,"name":"4FUN GOLD"},{"id":72,"name":"4FUN.TV"},{"id":130,"name":"Best of RMFON"},{"id":403,"name":"CCM"},{"id":103,"name":"Dla Ciebie (RDC)"},{"id":401,"name":"Emaus"},{"id":87,"name":"FAMA (S\u0142upsk)"},{"id":18,"name":"FAMA (Tomasz\u00f3w Maz.)"},{"id":42,"name":"Freee"},{"id":406,"name":"Gda\u0144sk"},{"id":383,"name":"Gniezno"},{"id":389,"name":"Halo.Radio"},{"id":453,"name":"Koszalin"},{"id":391,"name":"\u0141\u00f3d\u017a Extra"},{"id":442,"name":"Nak\u0142o"},{"id":99,"name":"newonce"},{"id":426,"name":"Norda FM"},{"id":212,"name":"Open FM 00s Hits"},{"id":213,"name":"Open FM 100% Chada"},{"id":214,"name":"Open FM 100% Depeche Mode"},{"id":215,"name":"Open FM 100% D\u017cem"},{"id":216,"name":"Open FM 100% Ed Sheeran"},{"id":217,"name":"Open FM 100% Graba\u017c"},{"id":218,"name":"Open FM 100% Guns N&#039; Roses"},{"id":220,"name":"Open FM 100% Iron Maiden"},{"id":221,"name":"Open FM 100% Kazik"},{"id":222,"name":"Open FM 100% Kora &amp; Maanam"},{"id":223,"name":"Open FM 100% Linkin Park"},{"id":224,"name":"Open FM 100% Metallica"},{"id":226,"name":"Open FM 100% One Direction"},{"id":225,"name":"Open FM 100% O.S.T.R."},{"id":227,"name":"Open FM 100% Queen"},{"id":228,"name":"Open FM 100% Ukraina"},{"id":231,"name":"Open FM 4FUN Radio"},{"id":239,"name":"Open FM 500 Rock Hits"},{"id":475,"name":"Open FM 90s Rap: Z\u0142ota Era"},{"id":477,"name":"Open FM Acoustic Vibes"},{"id":244,"name":"Open FM Alt Club"},{"id":245,"name":"Open FM Alt Freszzz"},{"id":250,"name":"Open FM Bieganie"},{"id":253,"name":"Open FM Cardio"},{"id":262,"name":"Open FM Dance UA"},{"id":266,"name":"Open FM Do Auta Club"},{"id":267,"name":"Open FM Do Auta Rock"},{"id":271,"name":"Open FM Dubstep"},{"id":273,"name":"Open FM EDM Anthems"},{"id":274,"name":"Open FM Fitness"},{"id":277,"name":"Open FM Girl Power!"},{"id":278,"name":"Open FM Grunge"},{"id":279,"name":"Open FM Gwiazdy"},{"id":284,"name":"Open FM Hip-Hop USA"},{"id":286,"name":"Open FM Hity Na Grilla"},{"id":287,"name":"Open FM Hot Lista Open FM"},{"id":288,"name":"Open FM House"},{"id":289,"name":"Open FM Hygge"},{"id":486,"name":"Open FM Ibiza House Party"},{"id":293,"name":"Open FM Jazz"},{"id":294,"name":"Open FM Joga"},{"id":296,"name":"Open FM Kids - Muzyka &amp; Ciekawostki"},{"id":297,"name":"Open FM Klub 90s"},{"id":295,"name":"Open FM K-pop"},{"id":305,"name":"Open FM Miejska Stacja"},{"id":307,"name":"Open FM Muzyka Klasyczna"},{"id":308,"name":"Open FM Muzyka Motywacyjna"},{"id":492,"name":"Open FM Najlepsze Polskie Bity"},{"id":311,"name":"Open FM Nauka"},{"id":493,"name":"Open FM No Pain No Gain"},{"id":312,"name":"Open FM Odg\u0142osy Natury"},{"id":314,"name":"Open FM Piosenki Po Angielsku"},{"id":211,"name":"Open FM #popularne"},{"id":501,"name":"Open FM Praca Jazz"},{"id":329,"name":"Open FM Radio Rak&#039;n&#039;Roll"},{"id":333,"name":"Open FM Rock UA"},{"id":335,"name":"Open FM Sad"},{"id":336,"name":"Open FM Sexy: Soul &amp; R&#039;n&#039;B"},{"id":337,"name":"Open FM Shanson"},{"id":339,"name":"Open FM Spacer"},{"id":340,"name":"Open FM Summer Chill"},{"id":341,"name":"Open FM Summer Classic"},{"id":342,"name":"Open FM Summer Freszzz"},{"id":343,"name":"Open FM Summer Hits"},{"id":344,"name":"Open FM Summer Party"},{"id":345,"name":"Open FM Summer Polo"},{"id":346,"name":"Open FM Summer Rock"},{"id":348,"name":"Open FM Szko\u0142a"},{"id":349,"name":"Open FM Szum"},{"id":350,"name":"Open FM Taco i Quebo"},{"id":351,"name":"Open FM The Best of Britpop"},{"id":352,"name":"Open FM The Best of Coldplay"},{"id":353,"name":"Open FM The Best of Happysad"},{"id":354,"name":"Open FM Top 20 Alt"},{"id":355,"name":"Open FM Top 20 Disco Polo"},{"id":356,"name":"Open FM Top 20 Hip-Hop"},{"id":357,"name":"Open FM Top 20 Impreza"},{"id":358,"name":"Open FM Top 20 PL"},{"id":359,"name":"Open FM Top 20 Pop"},{"id":360,"name":"Open FM Top 20 Rock"},{"id":361,"name":"Open FM Top 2020 Hits"},{"id":369,"name":"Open FM Trap USA"},{"id":372,"name":"Open FM Ukraina Top 20"},{"id":471,"name":"Open FM Viral FM"},{"id":517,"name":"Open FM W Podr\u00f3\u017cy"},{"id":374,"name":"Open FM WP Radio: muzyka i informacje"},{"id":92,"name":"O\u015bwi\u0119cim"},{"id":402,"name":"Profeto"},{"id":421,"name":"Q"},{"id":94,"name":"Radiofonia"},{"id":411,"name":"RadioJAZZ.FM"},{"id":400,"name":"Radiospacja"},{"id":385,"name":"Radom"},{"id":77,"name":"RDN Ma\u0142opolska"},{"id":379,"name":"Rekord Mazowsze"},{"id":381,"name":"Rekord Radom"},{"id":380,"name":"Rekord \u015awi\u0119tokrzyskie"},{"id":441,"name":"Republika"},{"id":121,"name":"RMF 70s disco"},{"id":189,"name":"RMF Bajkowe piosenki"},{"id":132,"name":"RMF Beatlemania"},{"id":133,"name":"RMF Bravo"},{"id":135,"name":"RMF Celtic"},{"id":138,"name":"RMF Cuba"},{"id":139,"name":"RMF Depeche Mode"},{"id":140,"name":"RMF Disco"},{"id":143,"name":"RMF Francais"},{"id":208,"name":"RMF Fresh 2020"},{"id":144,"name":"RMF Funk"},{"id":457,"name":"RMF GENZIE"},{"id":148,"name":"RMF Grunge"},{"id":111,"name":"RMF Hity wakacji 2020"},{"id":152,"name":"RMF Lady Pank"},{"id":459,"name":"RMF MAXX Sunrise Festival"},{"id":192,"name":"RMF MAXXX 2004"},{"id":193,"name":"RMF MAXXX 2005"},{"id":194,"name":"RMF MAXXX 2006"},{"id":195,"name":"RMF MAXXX 2007"},{"id":196,"name":"RMF MAXXX 2008"},{"id":197,"name":"RMF MAXXX 2009"},{"id":198,"name":"RMF MAXXX 2010"},{"id":199,"name":"RMF MAXXX 2011"},{"id":200,"name":"RMF MAXXX 2012"},{"id":201,"name":"RMF MAXXX 2013"},{"id":202,"name":"RMF MAXXX 2014"},{"id":203,"name":"RMF MAXXX 2015"},{"id":204,"name":"RMF MAXXX 2016"},{"id":205,"name":"RMF MAXXX 2017"},{"id":206,"name":"RMF MAXXX 2018"},{"id":155,"name":"RMF Michael Jackson"},{"id":207,"name":"RMF Polskie wakacje"},{"id":170,"name":"RMF Queen"},{"id":172,"name":"RMF R&amp;B"},{"id":171,"name":"RMF Reggae"},{"id":178,"name":"RMF Studencka impreza"},{"id":147,"name":"RMF Teen"},{"id":181,"name":"RMF Tek\u015bciory"},{"id":209,"name":"RMF Top 2020 Disco polo"},{"id":185,"name":"RMF Top 30 dance"},{"id":186,"name":"RMF Top 30 disco polo"},{"id":187,"name":"RMF Top 30 pl"},{"id":188,"name":"RMF Top 30 pop"},{"id":190,"name":"RMF Trend sounds"},{"id":405,"name":"RMF Ukraina"},{"id":13,"name":"Rock Radio"},{"id":88,"name":"Studenckie Radio \u017bAK"},{"id":413,"name":"Victoria"},{"id":53,"name":"Znad Wilii"}]}]'
+                  :selected-station-default='{"id":"1","name":"ZET"}'
+                  date-default="23-12-2026"
+                  time-default="10"
+                ></selektor>
+              </div>
+            </div>
+
+            <div class="columns is-centered">
+              <div class="column is-10 has-text-centered googl-ad-responsive is-paddingless">
+                <script
+                  async
+                  src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+                ></script>
+                <!-- odSluchane 3 Szukaj -->
+                <ins
+                  class="adsbygoogle"
+                  style="display:block"
+                  data-ad-client="ca-pub-5528627879593733"
+                  data-ad-slot="8939479115"
+                  data-ad-format="auto"
+                ></ins>
+                <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+              </div>
+            </div>
+
+            <div class="columns is-centered">
+              <div class="column is-10 is-12-mobile no-left-pad">
+                <div class="t-flex t-justify-center">
+                  <div
+                    class="t-border t-py-2 t-px-6 t-rounded-t-lg button is-info is-inverted is-outlined"
+                  >
+                    <a
+                      href="https://www.odsluchane.eu/szukaj.php?r=1&amp;date=23-12-2026&amp;time_from=8&amp;time_to=10"
+                    >
+                      ⬆️ Wcześniej
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="columns is-centered">
+              <div class="column is-10 is-12-mobile no-left-pad">
+                <h1 id="table-results-header" class="title is-3">Playlista</h1>
+              </div>
+            </div>
+
+            <div class="columns is-centered">
+              <div class="column is-10 is-12-mobile is-paddingless">
+                <table class="table is-striped is-fullwidth bor-rad-3px">
+                  <thead>
+                    <tr>
+                      <th>Godzina</th>
+                      <th class="has-text-centered">Nazwa utworu</th>
+                      <th class="has-text-centered">
+                        Media
+                        <media-settings :calculated-settings="calculatedSettings"></media-settings>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="bg-gray near-black bold has-text-centered" colspan="3">10:00</td>
+                    </tr>
+
+                    <tr>
+                      <td>10:07</td>
+                      <td>
+                        <a
+                          href="https://www.odsluchane.eu/utwor/27240/czerwone_gitary_-_dzien_jeden_w_roku"
+                          class="title-link"
+                        >
+                          Czerwone Gitary - Dzien Jeden W Roku
+                        </a>
+                      </td>
+                      <td class="has-text-centered">
+                        <div
+                          class="t-flex t-justify-center items-center t-flex-no-wrap t-flex-col sm:t-flex-row t-py-1"
+                        >
+                          <div class="media-sample-button t-py-1 sm:t-px-1">
+                            <play-sample
+                              :song-id="27240"
+                              :available="extendedFeaturesAvailable"
+                            ></play-sample>
+                          </div>
+                          <div class="media-spotify-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://open.spotify.com/search/Czerwone%20Gitary%20Dzien%20Jeden%20W%20Roku"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Spotify"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="spotify-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#spotify" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-youtube-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.youtube.com/results?search_query=Czerwone+Gitary+-+Dzien+Jeden+W+Roku"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie YouTube"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="yt-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#yt" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-apple-music-button t-py-1 sm:t-px-1">
+                            <open-apple-music :song-id="27240"></open-apple-music>
+                          </div>
+                          <div class="media-deezer-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.deezer.com/search/Czerwone%20Gitary%20-%20Dzien%20Jeden%20W%20Roku/track"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Deezer"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="deezer-color"
+                                  viewBox="0 0 300 300"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#deezer" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>10:09</td>
+                      <td>
+                        <a
+                          href="https://www.odsluchane.eu/utwor/2067226/damiano_david_tyla_nile_rodgers_-_talk_to_me"
+                          class="title-link"
+                        >
+                          Damiano David / Tyla / Nile Rodgers - Talk To Me
+                        </a>
+                      </td>
+                      <td class="has-text-centered">
+                        <div
+                          class="t-flex t-justify-center items-center t-flex-no-wrap t-flex-col sm:t-flex-row t-py-1"
+                        >
+                          <div class="media-sample-button t-py-1 sm:t-px-1">
+                            <play-sample
+                              :song-id="2067226"
+                              :available="extendedFeaturesAvailable"
+                            ></play-sample>
+                          </div>
+                          <div class="media-spotify-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://open.spotify.com/search/Damiano%20David%20%2F%20Tyla%20%2F%20Nile%20Rodgers%20Talk%20To%20Me"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Spotify"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="spotify-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#spotify" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-youtube-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.youtube.com/results?search_query=Damiano+David+%2F+Tyla+%2F+Nile+Rodgers+-+Talk+To+Me"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie YouTube"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="yt-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#yt" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-apple-music-button t-py-1 sm:t-px-1">
+                            <open-apple-music :song-id="2067226"></open-apple-music>
+                          </div>
+                          <div class="media-deezer-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.deezer.com/search/Damiano%20David%20%20%20Tyla%20%20%20Nile%20Rodgers%20-%20Talk%20To%20Me/track"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Deezer"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="deezer-color"
+                                  viewBox="0 0 300 300"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#deezer" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>10:13</td>
+                      <td>
+                        <a
+                          href="https://www.odsluchane.eu/utwor/56/lady_gaga_-_poker_face"
+                          class="title-link"
+                        >
+                          Lady Gaga - Poker Face
+                        </a>
+                      </td>
+                      <td class="has-text-centered">
+                        <div
+                          class="t-flex t-justify-center items-center t-flex-no-wrap t-flex-col sm:t-flex-row t-py-1"
+                        >
+                          <div class="media-sample-button t-py-1 sm:t-px-1">
+                            <play-sample
+                              :song-id="56"
+                              :available="extendedFeaturesAvailable"
+                            ></play-sample>
+                          </div>
+                          <div class="media-spotify-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://open.spotify.com/search/Lady%20Gaga%20Poker%20Face"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Spotify"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="spotify-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#spotify" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-youtube-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.youtube.com/results?search_query=Lady+Gaga+-+Poker+Face"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie YouTube"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="yt-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#yt" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-apple-music-button t-py-1 sm:t-px-1">
+                            <open-apple-music :song-id="56"></open-apple-music>
+                          </div>
+                          <div class="media-deezer-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.deezer.com/search/Lady%20Gaga%20-%20Poker%20Face/track"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Deezer"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="deezer-color"
+                                  viewBox="0 0 300 300"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#deezer" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>10:17</td>
+                      <td>
+                        <a
+                          href="https://www.odsluchane.eu/utwor/2262316/kuba_i_kuba_-_chlopaki"
+                          class="title-link"
+                        >
+                          Kuba I Kuba - Chłopaki
+                        </a>
+                      </td>
+                      <td class="has-text-centered">
+                        <div
+                          class="t-flex t-justify-center items-center t-flex-no-wrap t-flex-col sm:t-flex-row t-py-1"
+                        >
+                          <div class="media-sample-button t-py-1 sm:t-px-1">
+                            <play-sample
+                              :song-id="2262316"
+                              :available="extendedFeaturesAvailable"
+                            ></play-sample>
+                          </div>
+                          <div class="media-spotify-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://open.spotify.com/search/Kuba%20I%20Kuba%20Ch%C5%82opaki"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Spotify"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="spotify-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#spotify" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-youtube-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.youtube.com/results?search_query=Kuba+I+Kuba+-+Ch%C5%82opaki"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie YouTube"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="yt-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#yt" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-apple-music-button t-py-1 sm:t-px-1">
+                            <open-apple-music :song-id="2262316"></open-apple-music>
+                          </div>
+                          <div class="media-deezer-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.deezer.com/search/Kuba%20I%20Kuba%20-%20Ch%C5%82opaki/track"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Deezer"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="deezer-color"
+                                  viewBox="0 0 300 300"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#deezer" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>10:20</td>
+                      <td>
+                        <a
+                          href="https://www.odsluchane.eu/utwor/2479/sugababes_-_push_the_button"
+                          class="title-link"
+                        >
+                          Sugababes - Push The Button
+                        </a>
+                      </td>
+                      <td class="has-text-centered">
+                        <div
+                          class="t-flex t-justify-center items-center t-flex-no-wrap t-flex-col sm:t-flex-row t-py-1"
+                        >
+                          <div class="media-sample-button t-py-1 sm:t-px-1">
+                            <play-sample
+                              :song-id="2479"
+                              :available="extendedFeaturesAvailable"
+                            ></play-sample>
+                          </div>
+                          <div class="media-spotify-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://open.spotify.com/search/Sugababes%20Push%20The%20Button"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Spotify"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="spotify-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#spotify" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-youtube-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.youtube.com/results?search_query=Sugababes+-+Push+The+Button"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie YouTube"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="yt-color"
+                                  viewBox="0 0 1792 1792"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#yt" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                          <div class="media-apple-music-button t-py-1 sm:t-px-1">
+                            <open-apple-music :song-id="2479"></open-apple-music>
+                          </div>
+                          <div class="media-deezer-button t-py-1 sm:t-px-1">
+                            <a
+                              href="https://www.deezer.com/search/Sugababes%20-%20Push%20The%20Button/track"
+                              target="_blank"
+                              rel="nofollow noopener"
+                              title="Posłuchaj w serwisie Deezer"
+                              class="t-flex t-justify-center"
+                            >
+                              <span class="t-flex t-items-center t-py-4 sm:t-py-0 is-medium">
+                                <svg
+                                  class="deezer-color"
+                                  viewBox="0 0 300 300"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  style="fill: currentColor; height: 1.3rem; width: 1.3rem"
+                                >
+                                  <use xlink:href="#deezer" />
+                                </svg>
+                              </span>
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="columns is-centered">
+              <div class="column is-10 has-text-centered googl-ad-responsive is-paddingless">
+                <script
+                  async
+                  src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+                ></script>
+                <!-- odSluchane 3 Szukaj Bottom -->
+                <ins
+                  class="adsbygoogle"
+                  style="display:block"
+                  data-ad-client="ca-pub-5528627879593733"
+                  data-ad-slot="8870886261"
+                  data-ad-format="auto"
+                ></ins>
+                <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container has-text-centered">
+          <div class="columns is-centered">
+            <div class="column is-narrow">
+              <div class="t-flex t-items-center t-bg-white t-border t-border-grey-light t-p-2">
+                <div class="t-flex t-items-center t-border">
+                  <img
+                    src="/images/odsluchane-logo-mini.png"
+                    loading="lazy"
+                    height="50"
+                    width="50"
+                    alt="Logo odSluchane"
+                    class="t-border t-border-black"
+                  >
+                </div>
+
+                <div class="flex t-pl-2 sm:t-pr-16">
+                  <div class="t-text-left t-pb-1">
+                    <a
+                      href="https://www.facebook.com/odSluchane.eu/"
+                      target="_blank"
+                      rel="nofollow noopener"
+                      class="t-text-blue-darker hover:t-underline"
+                    >
+                      odSluchane.eu
+                    </a>
+                  </div>
+
+                  <div class="t-flex t-items-center">
+                    <a
+                      href="https://www.facebook.com/odSluchane.eu/"
+                      target="_blank"
+                      rel="nofollow noopener"
+                      style="padding: 0.1rem 0.4rem"
+                      class="t-flex t-items-center t-font-medium t-bg-grey-lighter hover:t-bg-grey-light t-border t-text-grey-darkest t-text-xs t-rounded"
+                    >
+                      <span
+                        style="background: url('/images/facebook-logo-mini.png') no-repeat top center; width: 13px; height: 13px"
+                      ></span>
+                      <span class="t-whitespace-no-wrap t-pl-1">Polub tę stronę</span>
+                    </a>
+                    <span class="t-text-xs t-pl-2">11 tys. polubień</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="column is-narrow">
+              <ul class="has-text-left">
+                <li class="t-py-1 lg:t-py-0">
+                  <a class="title-link t-font-medium" href="https://www.odsluchane.eu/reklama"
+                    >Reklama w serwisie</a
+                  >
+                </li>
+                <li class="t-py-1 lg:t-py-0">
+                  <a class="title-link" href="https://www.odsluchane.eu/radio">Radia</a>
+                </li>
+                <li class="t-py-1 lg:t-py-0">
+                  <a class="title-link" href="https://www.odsluchane.eu/polityka_prywatnosci"
+                    >Polityka prywatności</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <p>Copyright © 2008-2026 <strong>odSluchane</strong>. Wszelkie prawa zastrzeżone.</p>
+          </div>
+        </div>
+      </footer>
+
+      <sample-player></sample-player>
+    </div>
+
+    <script src="/js/app.js?id=249e194e404d9ab0c9cc9db0bd040dfb"></script>
+
+    <script>
+    (function (i, s, o, g, r, a, m) {
+      i['GoogleAnalyticsObject'] = r;
+      (i[r] =
+        i[r] ||
+        function () {
+          (i[r].q = i[r].q || []).push(arguments);
+        }),
+        (i[r].l = 1 * new Date());
+      (a = s.createElement(o)), (m = s.getElementsByTagName(o)[0]);
+      a.async = 1;
+      a.src = g;
+      m.parentNode.insertBefore(a, m);
+    })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+
+    ga('create', 'UA-5588635-1', 'auto');
+    ga('send', 'pageview');
+    </script>
+
+    <script>
+    (function () {
+      setTimeout(function () {
+        document.getElementById('table-results-header').scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 200);
+    })();
+    </script>
+
+    <div style="height: 0; width: 0">
+      <svg
+        viewBox="0 0 361 361"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <defs>
+          <symbol id="apple-music-icon" viewBox="0 0 361 361 ">
+            <linearGradient
+              id="APPLE_MUSIC_GRADIENT"
+              gradientUnits="userSpaceOnUse"
+              x1="180"
+              y1="3.3953"
+              x2="180"
+              y2="354.2414"
+              gradientTransform="matrix(1 0 0 -1 0 362)"
+            >
+              <stop offset="0" style="stop-color:#FA233B" />
+              <stop offset="1" style="stop-color:#FB5C74" />
+            </linearGradient>
+            <path
+              style="fill: url(#APPLE_MUSIC_GRADIENT);"
+              d="M360,112.61c0-4.3,0-8.6-0.02-12.9c-0.02-3.62-0.06-7.24-0.16-10.86c-0.21-7.89-0.68-15.84-2.08-23.64 c-1.42-7.92-3.75-15.29-7.41-22.49c-3.6-7.07-8.3-13.53-13.91-19.14s-12.08-10.31-19.15-13.91c-7.19-3.66-14.56-5.98-22.47-7.41 c-7.8-1.4-15.76-1.87-23.65-2.08c-3.62-0.1-7.24-0.14-10.86-0.16C255.99,0,251.69,0,247.39,0H112.61c-4.3,0-8.6,0-12.9,0.02 c-3.62,0.02-7.24,0.06-10.86,0.16C80.96,0.4,73,0.86,65.2,2.27c-7.92,1.42-15.28,3.75-22.47,7.41c-7.07,3.6-13.54,8.3-19.15,13.91 S13.27,35.66,9.67,42.73c-3.66,7.2-5.99,14.57-7.41,22.49c-1.4,7.8-1.87,15.76-2.08,23.64c-0.1,3.62-0.14,7.24-0.16,10.86 C0,104.01,0,108.31,0,112.61v134.77c0,4.3,0,8.6,0.02,12.9c0.02,3.62,0.06,7.24,0.16,10.86c0.21,7.89,0.68,15.84,2.08,23.64 c1.42,7.92,3.75,15.29,7.41,22.49c3.6,7.07,8.3,13.53,13.91,19.14s12.08,10.31,19.15,13.91c7.19,3.66,14.56,5.98,22.47,7.41 c7.8,1.4,15.76,1.87,23.65,2.08c3.62,0.1,7.24,0.14,10.86,0.16c4.3,0.03,8.6,0.02,12.9,0.02h134.77c4.3,0,8.6,0,12.9-0.02 c3.62-0.02,7.24-0.06,10.86-0.16c7.89-0.21,15.85-0.68,23.65-2.08c7.92-1.42,15.28-3.75,22.47-7.41c7.07-3.6,13.54-8.3,19.15-13.91 s10.31-12.07,13.91-19.14c3.66-7.2,5.99-14.57,7.41-22.49c1.4-7.8,1.87-15.76,2.08-23.64c0.1-3.62,0.14-7.24,0.16-10.86 c0.03-4.3,0.02-8.6,0.02-12.9L360,112.61L360,112.61z"
+            />
+            <path
+              style="fill: #FFFFFF;"
+              d="M254.5,55c-0.87,0.08-8.6,1.45-9.53,1.64l-107,21.59l-0.04,0.01c-2.79,0.59-4.98,1.58-6.67,3 c-2.04,1.71-3.17,4.13-3.6,6.95c-0.09,0.6-0.24,1.82-0.24,3.62v133.92c0,3.13-0.25,6.17-2.37,8.76s-4.74,3.37-7.81,3.99 c-2.33,0.47-4.66,0.94-6.99,1.41c-8.84,1.78-14.59,2.99-19.8,5.01c-4.98,1.93-8.71,4.39-11.68,7.51 c-5.89,6.17-8.28,14.54-7.46,22.38c0.7,6.69,3.71,13.09,8.88,17.82c3.49,3.2,7.85,5.63,12.99,6.66c5.33,1.07,11.01,0.7,19.31-0.98 c4.42-0.89,8.56-2.28,12.5-4.61c3.9-2.3,7.24-5.37,9.85-9.11c2.62-3.75,4.31-7.92,5.24-12.35c0.96-4.57,1.19-8.7,1.19-13.26V142.81 c0-6.22,1.76-7.86,6.78-9.08c0,0,88.94-17.94,93.09-18.75c5.79-1.11,8.52,0.54,8.52,6.61v79.29c0,3.14-0.03,6.32-2.17,8.92 c-2.12,2.59-4.74,3.37-7.81,3.99c-2.33,0.47-4.66,0.94-6.99,1.41c-8.84,1.78-14.59,2.99-19.8,5.01c-4.98,1.93-8.71,4.39-11.68,7.51 c-5.89,6.17-8.49,14.54-7.67,22.38c0.7,6.69,3.92,13.09,9.09,17.82c3.49,3.2,7.85,5.56,12.99,6.6c5.33,1.07,11.01,0.69,19.31-0.98 c4.42-0.89,8.56-2.22,12.5-4.55c3.9-2.3,7.24-5.37,9.85-9.11c2.62-3.75,4.31-7.92,5.24-12.35c0.96-4.57,1-8.7,1-13.26V64.46 C263.54,58.3,260.29,54.5,254.5,55L254.5,55z"
+            />
+          </symbol>
+        </defs>
+      </svg>
+    </div>
+
+    <div style="display: none">
+      <svg
+        viewBox="0 0 1792 1792"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <defs>
+          <path
+            id="play"
+            d="M1576 927l-1328 738q-23 13-39.5 3t-16.5-36v-1472q0-26 16.5-36t39.5 3l1328 738q23 13 23 31t-23 31z"
+          />
+
+          <path
+            id="yt"
+            d="M711 1128l484-250-484-253v503zm185-862q168 0 324.5 4.5t229.5 9.5l73 4q1 0 17 1.5t23 3 23.5 4.5 28.5 8
+            28 13 31 19.5 29 26.5q6 6 15.5 18.5t29 58.5 26.5 101q8 64 12.5 136.5t5.5 113.5v176q1 145-18 290-7 55-25 99.5t-32 61.5l-14
+            17q-14 15-29 26.5t-31 19-28 12.5-28.5 8-24 4.5-23 3-16.5 1.5q-251 19-627
+            19-207-2-359.5-6.5t-200.5-7.5l-49-4-36-4q-36-5-54.5-10t-51-21-56.5-41q-6-6-15.5-18.5t-29-58.5-26.5-101q-8-64-12.5-136.5t-5.5-113.5v-176q-1-145
+            18-290 7-55 25-99.5t32-61.5l14-17q14-15 29-26.5t31-19.5 28-13 28.5-8 23.5-4.5 23-3 17-1.5q251-18 627-18z"
+          />
+
+          <path
+            id="spotify"
+            d="M1255 1210q0-32-30-51-193-115-447-115-133 0-287 34-42 9-42 52 0 20 13.5 34.5t35.5 14.5q5 0 37-8 132-27 243-27 226 0 397 103 19 11 33
+            11 19 0 33-13.5t14-34.5zm96-215q0-40-35-61-237-141-548-141-153 0-303 42-48 13-48 64 0 25 17.5 42.5t42.5 17.5q7 0 37-8 122-33 251-33 279 0 488
+            124 24 13 38 13 25 0 42.5-17.5t17.5-42.5zm108-248q0-47-40-70-126-73-293-110.5t-343-37.5q-204 0-364 47-23 7-38.5 25.5t-15.5 48.5q0 31 20.5
+            52t51.5 21q11 0 40-8 133-37 307-37 159 0 309.5 34t253.5 95q21 12 40 12 29 0 50.5-20.5t21.5-51.5zm205 149q0 209-103 385.5t-279.5 279.5-385.5
+            103-385.5-103-279.5-279.5-103-385.5 103-385.5 279.5-279.5 385.5-103 385.5 103 279.5 279.5 103 385.5z"
+          />
+
+          <path
+            id="spinner"
+            d="M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5
+             37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90
+             38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5
+             90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66
+             158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z"
+          />
+
+          <path
+            id="stop"
+            d="M1664 192v1408q0 26-19 45t-45 19h-1408q-26 0-45-19t-19-45v-1408q0-26 19-45t45-19h1408q26 0 45 19t19 45z"
+          />
+
+          <path
+            id="frown-o"
+            d="M1262 1229q8 25-4 48.5t-37 31.5-49-4-32-38q-25-80-92.5-129.5t-151.5-49.5-151.5 49.5-92.5 129.5q-8 26-31.5 38t-48.5 4q-26-8-38-31.5t-4-48.5q37-121
+            138-195t228-74 228 74 138 195zm-494-589q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm512 0q0 53-37.5 90.5t-90.5
+            37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm256 256q0-130-51-248.5t-136.5-204-204-136.5-248.5-51-248.5 51-204 136.5-136.5 204-51 248.5
+            51 248.5 136.5 204 204 136.5 248.5 51 248.5-51 204-136.5 136.5-204 51-248.5zm128 0q0 209-103 385.5t-279.5 279.5-385.5 103-385.5-103-279.5-279.5-103-385.5
+            103-385.5 279.5-279.5 385.5-103 385.5 103 279.5 279.5 103 385.5z"
+          />
+        </defs>
+      </svg>
+
+      <svg
+        viewBox="0 0 300 300"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <defs>
+          <path
+            id="deezer"
+            d="M18.9 127.7c4.4 0 8-14.5 8-32.4s-3.6-32.4-8-32.4-8 14.5-8 32.4 3.6 32.4 8 32.4M253.8 30c-4.2 0-7.9
+                    9.3-10.5 24.2-4.2-25.5-10.9-42.2-18.5-42.2-9 0-16.9 23.5-20.6 57.7C200.5 44.9 195 29 188.9 29c-8.6 0-16
+                    31.2-18.7 74.7-5.1-22.3-12.5-36.3-20.7-36.3s-15.6 14-20.7 36.3C126 60.2 118.7 29 110 29c-6.2 0-11.7
+                    15.9-15.3 40.8C91 35.5 83.2 12 74.1 12c-7.6 0-14.4 16.7-18.5 42.3C53 39.4 49.3 30 45.1 30 37.3 30 31
+                    62.5 31 102.5s6.3 72.4 14.1 72.4c3.2 0 6.2-5.5 8.5-14.7 3.7 33.8 11.5 57 20.5 57 7 0 13.2-13.9 17.4-35.9
+                    2.9 41.8 10.1 71.5 18.5 71.5 5.3 0 10.1-11.8 13.7-30.9 4.3 39.5 14.2 67.2 25.8 67.2s21.5-27.7 25.8-67.2c3.6
+                    19.1 8.4 30.9 13.7 30.9 8.4 0 15.6-29.7 18.5-71.5 4.2 22 10.4 35.9 17.4 35.9 9 0 16.8-23.2 20.5-57 2.4 9.2
+                    5.3 14.7 8.5 14.7 7.8 0 14.1-32.4 14.1-72.4-.2-40-6.5-72.5-14.2-72.5M280 127.7c4.4 0 8-14.5
+                    8-32.4s-3.6-32.4-8-32.4-8 14.5-8 32.4 3.6 32.4 8 32.4"
+          />
+        </defs>
+      </svg>
+
+      <svg
+        viewBox="0 0 361 361"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <defs>
+          <symbol id="apple-music-icon" viewBox="0 0 361 361 ">
+            <linearGradient
+              id="APPLE_MUSIC_GRADIENT"
+              gradientUnits="userSpaceOnUse"
+              x1="180"
+              y1="3.3953"
+              x2="180"
+              y2="354.2414"
+              gradientTransform="matrix(1 0 0 -1 0 362)"
+            >
+              <stop offset="0" style="stop-color:#FA233B" />
+              <stop offset="1" style="stop-color:#FB5C74" />
+            </linearGradient>
+            <path
+              style="fill: url(#APPLE_MUSIC_GRADIENT);"
+              d="M360,112.61c0-4.3,0-8.6-0.02-12.9c-0.02-3.62-0.06-7.24-0.16-10.86c-0.21-7.89-0.68-15.84-2.08-23.64 c-1.42-7.92-3.75-15.29-7.41-22.49c-3.6-7.07-8.3-13.53-13.91-19.14s-12.08-10.31-19.15-13.91c-7.19-3.66-14.56-5.98-22.47-7.41 c-7.8-1.4-15.76-1.87-23.65-2.08c-3.62-0.1-7.24-0.14-10.86-0.16C255.99,0,251.69,0,247.39,0H112.61c-4.3,0-8.6,0-12.9,0.02 c-3.62,0.02-7.24,0.06-10.86,0.16C80.96,0.4,73,0.86,65.2,2.27c-7.92,1.42-15.28,3.75-22.47,7.41c-7.07,3.6-13.54,8.3-19.15,13.91 S13.27,35.66,9.67,42.73c-3.66,7.2-5.99,14.57-7.41,22.49c-1.4,7.8-1.87,15.76-2.08,23.64c-0.1,3.62-0.14,7.24-0.16,10.86 C0,104.01,0,108.31,0,112.61v134.77c0,4.3,0,8.6,0.02,12.9c0.02,3.62,0.06,7.24,0.16,10.86c0.21,7.89,0.68,15.84,2.08,23.64 c1.42,7.92,3.75,15.29,7.41,22.49c3.6,7.07,8.3,13.53,13.91,19.14s12.08,10.31,19.15,13.91c7.19,3.66,14.56,5.98,22.47,7.41 c7.8,1.4,15.76,1.87,23.65,2.08c3.62,0.1,7.24,0.14,10.86,0.16c4.3,0.03,8.6,0.02,12.9,0.02h134.77c4.3,0,8.6,0,12.9-0.02 c3.62-0.02,7.24-0.06,10.86-0.16c7.89-0.21,15.85-0.68,23.65-2.08c7.92-1.42,15.28-3.75,22.47-7.41c7.07-3.6,13.54-8.3,19.15-13.91 s10.31-12.07,13.91-19.14c3.66-7.2,5.99-14.57,7.41-22.49c1.4-7.8,1.87-15.76,2.08-23.64c0.1-3.62,0.14-7.24,0.16-10.86 c0.03-4.3,0.02-8.6,0.02-12.9L360,112.61L360,112.61z"
+            />
+            <path
+              style="fill: #FFFFFF;"
+              d="M254.5,55c-0.87,0.08-8.6,1.45-9.53,1.64l-107,21.59l-0.04,0.01c-2.79,0.59-4.98,1.58-6.67,3 c-2.04,1.71-3.17,4.13-3.6,6.95c-0.09,0.6-0.24,1.82-0.24,3.62v133.92c0,3.13-0.25,6.17-2.37,8.76s-4.74,3.37-7.81,3.99 c-2.33,0.47-4.66,0.94-6.99,1.41c-8.84,1.78-14.59,2.99-19.8,5.01c-4.98,1.93-8.71,4.39-11.68,7.51 c-5.89,6.17-8.28,14.54-7.46,22.38c0.7,6.69,3.71,13.09,8.88,17.82c3.49,3.2,7.85,5.63,12.99,6.66c5.33,1.07,11.01,0.7,19.31-0.98 c4.42-0.89,8.56-2.28,12.5-4.61c3.9-2.3,7.24-5.37,9.85-9.11c2.62-3.75,4.31-7.92,5.24-12.35c0.96-4.57,1.19-8.7,1.19-13.26V142.81 c0-6.22,1.76-7.86,6.78-9.08c0,0,88.94-17.94,93.09-18.75c5.79-1.11,8.52,0.54,8.52,6.61v79.29c0,3.14-0.03,6.32-2.17,8.92 c-2.12,2.59-4.74,3.37-7.81,3.99c-2.33,0.47-4.66,0.94-6.99,1.41c-8.84,1.78-14.59,2.99-19.8,5.01c-4.98,1.93-8.71,4.39-11.68,7.51 c-5.89,6.17-8.49,14.54-7.67,22.38c0.7,6.69,3.92,13.09,9.09,17.82c3.49,3.2,7.85,5.56,12.99,6.6c5.33,1.07,11.01,0.69,19.31-0.98 c4.42-0.89,8.56-2.22,12.5-4.55c3.9-2.3,7.24-5.37,9.85-9.11c2.62-3.75,4.31-7.92,5.24-12.35c0.96-4.57,1-8.7,1-13.26V64.46 C263.54,58.3,260.29,54.5,254.5,55L254.5,55z"
+            />
+          </symbol>
+        </defs>
+      </svg>
+    </div>
+  </body>
+</html>

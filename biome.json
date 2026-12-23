@@ -81,12 +81,23 @@
       "quoteStyle": "single"
     }
   },
+  "html": {
+    "formatter": {
+      "enabled": true
+    }
+  },
   "javascript": {
     "formatter": {
       "quoteStyle": "single"
     }
   },
   "overrides": [
+    {
+      "includes": ["src/odsluchane/fixtures/*.html"],
+      "linter": {
+        "enabled": false
+      }
+    },
     {
       "includes": ["**/vite.config.ts"],
       "linter": {
